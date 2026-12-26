@@ -1,0 +1,11 @@
+{
+  "title": "Harshjangid",
+  "description": "A responsive portfolio for UI/UX designer and frontend developer Harsh Jangid, showcasing his profile, contact details, social links, and career sections.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

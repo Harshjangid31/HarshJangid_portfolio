@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Manrope", sans-serif;
+  --font-mono: "DM Mono", monospace;
+  --color-base: var(--base);
+  --color-panel: var(--panel);
+  --color-inset: var(--inset);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-heading: var(--heading);
+  --color-copy: var(--copy);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-tone: var(--tone);
+  --color-chip: var(--chip);
+  --color-ready: var(--ready);
+  --animate-available: available 2.6s ease-out infinite;
+  --animate-section-enter: section-enter 300ms cubic-bezier(.2,.75,.25,1) both;
+}
+
+@keyframes section-enter {
+  from { transform: translateY(6px); }
+  to { transform: translateY(0); }
+}
+
+@keyframes available {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 7px transparent; }
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --base: #0a0a0c;
+    --panel: #141418;
+    --inset: #111115;
+    --line: #26262c;
+    --control-line: #74747d;
+    --ink: #f5f5f7;
+    --heading: #f5f5f7;
+    --copy: #a1a1aa;
+    --secondary: #a1a1aa;
+    --muted: #a1a1aa;
+    --tone: #e5c158;
+    --chip: #282317;
+    --ready: #e5c158;
+    --ready-bg: #282317;
+    --accent: #e5c158;
+    --accent-end: #d4af37;
+    --button-fill: #e5c158;
+    --button-ink: #191408;
+    --grid: #e5c1580c;
+    --glow: #e5c15825;
+    --spotlight-wash: rgb(229 193 88 / 8%);
+    --art-line: #d4af37;
+    --skill-track: #333039;
+  }
+  [data-theme="light"] {
+    color-scheme: light;
+    --base: #faf8f3;
+    --panel: #fff;
+    --inset: #f5f2eb;
+    --line: #e2daca;
+    --control-line: #807761;
+    --ink: #211e18;
+    --heading: #191713;
+    --copy: #514c43;
+    --secondary: #575147;
+    --muted: #615a4d;
+    --tone: #735611;
+    --chip: #f3e9d1;
+    --ready: #735611;
+    --ready-bg: #f3e9d1;
+    --accent: #876a23;
+    --accent-end: #735611;
+    --button-fill: #735611;
+    --button-ink: #ffffff;
+    --grid: #876a230d;
+    --glow: #876a2324;
+    --spotlight-wash: rgb(180 140 50 / 6%);
+    --art-line: #94752c;
+    --skill-track: #65583c;
+  }
+  body { min-width: 0; min-height: 100vh; background: var(--base); color: var(--ink); }
+  :where(h1, h2, h3, h4, h5, h6) { color: var(--heading); }
+  :where(p) { color: var(--copy); }
+  button:not(:disabled) { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--tone); outline-offset: 3px; }
+  ::selection { background: var(--chip); color: var(--tone); }
+  ::-webkit-scrollbar { width: 7px; height: 7px; }
+  ::-webkit-scrollbar-track { background: var(--base); }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(var(--accent), var(--accent-end)); border-radius: 20px; }
+  @supports not selector(::-webkit-scrollbar) { html { scrollbar-width: thin; scrollbar-color: var(--accent) var(--base); } }
+}
